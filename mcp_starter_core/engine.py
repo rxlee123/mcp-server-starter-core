@@ -4,6 +4,8 @@ import json, sys, uuid, time
 from dataclasses import dataclass
 from typing import Callable
 
+from . import __version__
+
 VERSION = "2025-06-18"
 LIMIT = 1048576
 
@@ -70,7 +72,7 @@ class Registry:
             return dict(
                 protocolVersion=VERSION,
                 capabilities={"tools": {}, "resources": {}, "prompts": {}},
-                serverInfo=dict(name="starter", version="1.0.1"),
+                serverInfo=dict(name="starter", version=__version__),
             )
         if m == "ping":
             return {}

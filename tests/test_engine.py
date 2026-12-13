@@ -1,5 +1,6 @@
 import json, sys, subprocess
 import pytest
+from mcp_starter_core import __version__
 from mcp_starter_core.engine import notes, dispatch, LIMIT, Action, Resource
 from mcp_starter_core.wire import request, INIT, Pipe
 
@@ -76,6 +77,7 @@ def test_errors(method, params, code):
 @pytest.mark.parametrize(
     "m,p,field,expected",
     [
+        ("initialize", INIT, "serverInfo", {"name": "starter", "version": __version__}),
         ("initialize", INIT, "protocolVersion", INIT["protocolVersion"]),
         ("resources/templates/list", {}, "resourceTemplates", []),
         (
