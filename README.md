@@ -1,5 +1,7 @@
 # MCP Server Starter Core
 
+<img src="assets/logo-400.png" alt="MCP Server Starter Core logo" width="96" height="96">
+
 [![CI](https://github.com/rxlee123/mcp-server-starter-core/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rxlee123/mcp-server-starter-core/actions/workflows/ci.yml)
 
 A small Python 3.10+ MCP server you can read end to end. MIT, no third-party runtime dependencies. Run an actual stdio process and check five protocol expectations without a model account.
