@@ -115,7 +115,8 @@ def test_success(m, p, field, expected):
 
 @pytest.mark.parametrize("kind", ["tools", "prompts", "resources"])
 def test_descriptors(kind):
-    assert len(dispatch(notes(), request(kind + "/list"))["result"][kind]) == 1
+    expected = 4 if kind == "tools" else 1
+    assert len(dispatch(notes(), request(kind + "/list"))["result"][kind]) == expected
 
 
 def test_duplicate():

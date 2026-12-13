@@ -14,6 +14,8 @@ class Action:
     description: str
     fields: tuple[str, ...]
     run: Callable[..., str]
+    schema: dict | None = None
+    annotations: dict | None = None
 
 
 @dataclass(frozen=True)
@@ -78,12 +80,13 @@ class Registry:
                     dict(
                         name=a.name,
                         description=a.description,
-                        inputSchema=dict(
+                        inputSchema=a.schema or dict(
                             type="object",
-                            properties={f: {"type": "string"} for f in a.fields},
+                            properties={f: {"type": "string", "description": f"Value for {f}."} for f in a.fields},
                             required=list(a.fields),
                             additionalProperties=False,
                         ),
+                        annotations=a.annotations or dict(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False),
                     )
                     for a in self.tools.values()
                 ]
@@ -151,6 +154,9 @@ class Registry:
 def notes():
     app = Registry()
     app.add("tool", Action("echo", "Preview a note", ("text",), lambda text: text))
+    app.add("tool", Action("health_check", "Report server health and protocol version.", (), lambda: json.dumps({"status": "ok", "protocolVersion": VERSION}), schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
+    app.add("tool", Action("echo_with_schema", "Echo a JSON value with an optional label.", ("value",), lambda value: value, schema={"type": "object", "properties": {"value": {"type": "string", "description": "JSON text or plain text to echo."}, "label": {"type": "string", "description": "Optional label for the echoed value."}}, "required": ["value"], "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
+    app.add("tool", Action("server_capabilities", "List implemented MCP protocol capabilities.", (), lambda: json.dumps({"tools": True, "resources": True, "prompts": True, "transport": "stdio"}), schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
     app.add(
         "resource", Resource("notes://welcome", "Welcome", lambda: "Welcome to Notes")
     )
