@@ -34,6 +34,10 @@ Callbacks accept required string keyword arguments and return text. The built-in
 
 [Get the MCP Server Production Starter Kit · $19 USD](https://rxlee3.gumroad.com/l/cjxqmp). Both editions are MIT. Pro is a one-time convenience bundle, not a requirement for commercial use. HTTP-only probe checks skip on stdio. The HTTP example needs a hardened deployment boundary. Independent, AI-assisted project; no official affiliation or warranty.
 
+## Engineering Guide
+
+[Check the same MCP tool contract over stdio and HTTP POST](docs/guides/mcp-server-production-contracts.md) · [Run the example](https://gist.github.com/rxlee123/544489eedc1ab6bcd2bac57947056627)
+
 ## Related tools
 
 Other MIT cores:
