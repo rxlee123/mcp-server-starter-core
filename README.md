@@ -14,6 +14,12 @@ python -m pytest -q
 
 The probe checks initialization, ping and the tool, resource and prompt lists. It prints JSON and exits nonzero on failure. To check your own trusted process, run `mcp-starter-core probe python my_server.py`. For an MCP host use the absolute path to `.venv/bin/mcp-starter-core` with args `["serve-stdio"]`.
 
+## Glama listing
+
+[![rxlee123/mcp-server-starter-core MCP server](https://glama.ai/mcp/servers/rxlee123/mcp-server-starter-core/badges/score.svg)](https://glama.ai/mcp/servers/rxlee123/mcp-server-starter-core)
+
+Deploy or inspect the server from its Glama listing, or try it without installing anything in the [MCP Inspector](https://glama.ai/mcp/inspector).
+
 ## Official MCP Registry & Docker
 
 Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.0). Run the published stdio server with Docker:
