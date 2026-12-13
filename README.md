@@ -1,0 +1,35 @@
+# MCP Server Starter Core
+
+A small Python 3.10+ MCP server you can read end to end. MIT, no third-party runtime dependencies. Run an actual stdio process and check five protocol expectations without a model account.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install . pytest
+mcp-starter-core probe
+python -m pytest -q
+```
+
+The probe checks initialization, ping and the tool, resource and prompt lists. It prints JSON and exits nonzero on failure. To check your own trusted process, run `mcp-starter-core probe python my_server.py`. For an MCP host use the absolute path to `.venv/bin/mcp-starter-core` with args `["serve-stdio"]`.
+
+## Add a tool in my_server.py
+
+```python
+from mcp_starter_core.engine import Action, notes, stdio
+
+app = notes()
+app.add('tool', Action('upper', 'Uppercase a note', ('text',), lambda text: text.upper()))
+stdio(app)
+```
+
+Callbacks accept required string keyword arguments and return text. The built-in `echo`, `notes://welcome` and `summarize` examples use no external data. Keep stdout reserved for newline-delimited JSON-RPC. This is the stateless 2025-06-18 subset, not a full SDK: no streaming, subscriptions, client callbacks or batch requests. The 1 MiB input limit includes the newline.
+
+| Included | Free Core | $19 Pro Kit |
+|---|---|---|
+| MIT source, stdio, typed registries | Yes | Yes |
+| Probe | 5 checks, JSON | 20-check profile, JSON + standalone HTML |
+| Local Streamable HTTP JSON mode | — | Yes |
+| Bearer/API key, quotas, health and metrics | — | Yes |
+| Project generator, Dockerfile, CI, deployment guide | — | Yes |
+
+[Get the MCP Server Production Starter Kit · $19 USD](https://rxlee3.gumroad.com/l/cjxqmp). Both editions are MIT. Pro is a one-time convenience bundle, not a requirement for commercial use. HTTP-only probe checks skip on stdio. The HTTP example needs a hardened deployment boundary. Independent, AI-assisted project; no official affiliation or warranty.

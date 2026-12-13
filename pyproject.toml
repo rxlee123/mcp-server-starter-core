@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-server-starter-core"
+version = "1.0.0"
+requires-python = ">=3.10"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+mcp-starter-core = "mcp_starter_core.__main__:main"
+
+[tool.setuptools]
+packages = ["mcp_starter_core"]
