@@ -38,6 +38,10 @@ Callbacks accept required string keyword arguments and return text. The built-in
 
 [Check the same MCP tool contract over stdio and HTTP POST](docs/guides/mcp-server-production-contracts.md) · [Run the example](https://gist.github.com/rxlee123/544489eedc1ab6bcd2bac57947056627)
 
+## Try it without installing anything
+
+Try the same checks in your browser with the free [MCP Breaking-Change & Migration Diff](https://rxlee123.github.io/tools/mcp-migration-diff.html) page — no install, no upload, no account. It loads a local fixture you can edit and copies a ready-to-paste CI gate when you are done.
+
 ## Related tools
 
 Other MIT cores:
@@ -48,3 +52,5 @@ Other MIT cores:
 - [rag-eval-core](https://github.com/rxlee123/rag-eval-core)
 
 [Compare all five kits](https://rxlee123.github.io/) or [buy the Complete 5-in-1 Suite Bundle for $39](https://rxlee3.gumroad.com/l/qklfjg).
+
+[Free browser tool](https://rxlee123.github.io/tools/mcp-migration-diff.html) · [All free tools](https://rxlee123.github.io/tools/) · [Fixed-scope RannyX Engineering Studio services](https://rxlee123.github.io/#services)
