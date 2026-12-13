@@ -1,6 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.rxlee123/mcp-server-starter-core",
+  "title": "MCP Server Starter Core",
   "description": "A small zero-dependency Python MCP server starter with stdio JSON-RPC probes",
   "repository": {"url": "https://github.com/rxlee123/mcp-server-starter-core", "source": "github"},
   "version": "1.0.3",
