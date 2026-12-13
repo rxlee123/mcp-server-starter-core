@@ -70,7 +70,7 @@ class Registry:
             return dict(
                 protocolVersion=VERSION,
                 capabilities={"tools": {}, "resources": {}, "prompts": {}},
-                serverInfo=dict(name="starter", version="1.0.0"),
+                serverInfo=dict(name="starter", version="1.0.1"),
             )
         if m == "ping":
             return {}

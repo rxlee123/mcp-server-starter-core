@@ -3,6 +3,6 @@
   "name": "io.github.rxlee123/mcp-server-starter-core",
   "description": "A small zero-dependency Python MCP server starter with stdio JSON-RPC probes",
   "repository": {"url": "https://github.com/rxlee123/mcp-server-starter-core", "source": "github"},
-  "version": "1.0.0",
-  "packages": [{"registryType": "oci", "identifier": "ghcr.io/rxlee123/mcp-server-starter-core:1.0.0", "transport": {"type": "stdio"}, "runtimeArguments": [{"type": "positional", "value": "run", "valueHint": "docker-subcommand"}, {"type": "named", "name": "--rm"}, {"type": "named", "name": "-i"}]}]
+  "version": "1.0.1",
+  "packages": [{"registryType": "oci", "identifier": "ghcr.io/rxlee123/mcp-server-starter-core:1.0.1", "transport": {"type": "stdio"}, "runtimeArguments": [{"type": "positional", "value": "run", "valueHint": "docker-subcommand"}, {"type": "named", "name": "--rm"}, {"type": "named", "name": "-i"}]}]
 }

@@ -22,10 +22,10 @@ Deploy or inspect the server from its Glama listing, or try it without installin
 
 ## Official MCP Registry & Docker
 
-Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.0). Run the published stdio server with Docker:
+Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.1). Run the published stdio server with Docker:
 
 ```sh
-docker run --rm -i ghcr.io/rxlee123/mcp-server-starter-core:1.0.0
+docker run --rm -i ghcr.io/rxlee123/mcp-server-starter-core:1.0.1
 ```
 
 ## Add a tool in my_server.py
