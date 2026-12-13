@@ -7,7 +7,7 @@ A small zero-dependency Python MCP server starter with stdio JSON-RPC probes. Th
 With Docker running and access to GHCR, start the server with the following command.
 
 ```bash
-docker run -i --rm ghcr.io/rxlee123/mcp-server-starter-core:1.0.4
+docker run -i --rm ghcr.io/rxlee123/mcp-server-starter-core:1.0.5
 ```
 
 For an MCP client, skip the manual start. Merge the entry into your existing settings and restart the client. The client launches Docker and sends JSON-RPC over stdio.
@@ -25,7 +25,7 @@ Use `claude_desktop_config.json` for Claude Desktop, `.cursor/mcp.json` for Curs
         "run",
         "-i",
         "--rm",
-        "ghcr.io/rxlee123/mcp-server-starter-core:1.0.4"
+        "ghcr.io/rxlee123/mcp-server-starter-core:1.0.5"
       ]
     }
   }
@@ -46,7 +46,7 @@ Save the server in `.vscode/mcp.json` and start it from the MCP server list.
         "run",
         "-i",
         "--rm",
-        "ghcr.io/rxlee123/mcp-server-starter-core:1.0.4"
+        "ghcr.io/rxlee123/mcp-server-starter-core:1.0.5"
       ]
     }
   }

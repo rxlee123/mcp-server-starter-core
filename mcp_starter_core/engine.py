@@ -20,6 +20,23 @@ class Action:
     schema: dict | None = None
     annotations: dict | None = None
 
+    def accepts(self, args):
+        if not isinstance(args, dict) or not set(self.fields) <= args.keys():
+            return False
+        properties = (self.schema or {}).get("properties", {})
+        for key, value in args.items():
+            if key not in self.fields and key not in properties:
+                return False
+            types = properties.get(key, {}).get("type", "string")
+            if isinstance(types, str):
+                types = [types]
+            if isinstance(value, str) and "string" in types:
+                continue
+            if isinstance(value, dict) and "object" in types:
+                continue
+            return False
+        return True
+
 
 @dataclass(frozen=True)
 class Resource:
@@ -138,13 +155,8 @@ class Registry:
                 if isinstance(name, str)
                 else None
             )
-            if (
-                not a
-                or not isinstance(args, dict)
-                or set(args) != set(a.fields)
-                or not all(isinstance(v, str) for v in args.values())
-            ):
-                raise Fault(-32602, "Check name and required string arguments")
+            if not a or not a.accepts(args):
+                raise Fault(-32602, "Check name and arguments against the advertised schema")
             if tool:
                 try:
                     payload = a.run(**args)
@@ -159,12 +171,74 @@ class Registry:
         raise Fault(-32601, "Method not found")
 
 
+def echo_with_schema(value, label=None):
+    if label is None and isinstance(value, str):
+        return value  # Preserve the original string response.
+    return {"value": value, **({"label": label} if label is not None else {})}
+
+
 def notes():
     app = Registry()
-    app.add("tool", Action("echo", "Preview a note", ("text",), lambda text: text))
-    app.add("tool", Action("health_check", "Report server health and protocol version.", (), lambda: {"status": "ok", "protocolVersion": VERSION}, schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
-    app.add("tool", Action("echo_with_schema", "Echo a JSON value with an optional label.", ("value",), lambda value: value, schema={"type": "object", "properties": {"value": {"type": "string", "description": "JSON text or plain text to echo."}, "label": {"type": "string", "description": "Optional label for the echoed value."}}, "required": ["value"], "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
-    app.add("tool", Action("server_capabilities", "List implemented MCP protocol capabilities.", (), lambda: {"tools": True, "resources": True, "prompts": True, "transport": "stdio"}, schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
+    started = time.monotonic()
+    app.add("tool", Action(
+        "echo",
+        "Use for a plain-text stdio smoke test. Compare content[0].text and "
+        "structuredContent.text with the original string, including whitespace. "
+        "Do NOT use for JSON objects or labeled fixtures. Use echo_with_schema instead.",
+        ("text",), lambda text: text,
+        schema={
+            "type": "object", "required": ["text"], "additionalProperties": False,
+            "properties": {"text": {
+                "type": "string", "maxLength": LIMIT, "examples": ["hello π"],
+                "description": "Literal probe string, including empty text. No JSON parsing. "
+                               "The entire UTF-8 request line must fit in 1 MiB.",
+            }},
+        },
+    ))
+    app.add("tool", Action(
+        "health_check",
+        "Use with no arguments for a liveness ping after startup. Returns status 'ok', "
+        "uptimeSeconds since registry creation and the default protocolVersion as JSON "
+        "in structuredContent and text. Do NOT use for feature discovery or limits. "
+        "Use server_capabilities instead.",
+        (), lambda: {"status": "ok", "protocolVersion": VERSION,
+                     "uptimeSeconds": int(time.monotonic() - started)},
+    ))
+    app.add("tool", Action(
+        "echo_with_schema",
+        "Use to check JSON object round trips and optional label binding. Compare "
+        "structuredContent.value and the supplied label with the input. Text mirrors "
+        "the JSON result. Legacy unlabeled strings return structuredContent.text and "
+        "literal text. Do NOT use for plain-text smoke tests. Use echo instead.",
+        ("value",), echo_with_schema,
+        schema={
+            "type": "object", "required": ["value"], "additionalProperties": False,
+            "properties": {
+                "value": {
+                    "type": ["object", "string"], "maxLength": LIMIT,
+                    "description": "Send a JSON object with arbitrary nested fields. "
+                                   "Legacy strings pass through without parsing. "
+                                   "Keep the complete UTF-8 request within 1 MiB.",
+                    "examples": [{"count": 2}],
+                },
+                "label": {
+                    "type": "string", "maxLength": LIMIT, "examples": ["case-1"],
+                    "description": "Optional case name copied verbatim, even if empty. "
+                                   "Omit to leave the label out of the response.",
+                },
+            },
+        },
+    ))
+    app.add("tool", Action(
+        "server_capabilities",
+        "Use with no arguments to configure a client before choosing features. Returns "
+        "tools, resources and prompts flags, transport, supported protocolVersions and "
+        "maxRequestBytes (including newline) as JSON in structuredContent and text. "
+        "Do NOT use for uptime or liveness. Use health_check instead.",
+        (), lambda: {"tools": True, "resources": True, "prompts": True,
+                     "transport": "stdio", "protocolVersions": list(SUPPORTED),
+                     "maxRequestBytes": LIMIT},
+    ))
     app.add(
         "resource", Resource("notes://welcome", "Welcome", lambda: "Welcome to Notes")
     )

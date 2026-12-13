@@ -8,7 +8,7 @@ from mcp_starter_core.wire import request, INIT, Pipe
 def test_structured_tool():
     app = notes()
     init = dispatch(app, request("initialize", INIT))["result"]
-    assert init["serverInfo"]["version"] == "1.0.4"
+    assert init["serverInfo"]["version"] == "1.0.5"
     assert init["capabilities"]["tools"]["listChanged"] is False
     result = dispatch(app, request("tools/call", {"name": "health_check"}))["result"]
     assert result["isError"] is False
@@ -130,6 +130,51 @@ def test_success(m, p, field, expected):
 def test_descriptors(kind):
     expected = 4 if kind == "tools" else 1
     assert len(dispatch(notes(), request(kind + "/list"))["result"][kind]) == expected
+
+
+def test_tool_guidance():
+    tools = dispatch(notes(), request("tools/list"))["result"]["tools"]
+    pairs = {"echo": "echo_with_schema", "health_check": "server_capabilities"}
+    pairs.update({v: k for k, v in pairs.items()})
+    assert {t["name"] for t in tools} == set(pairs)
+    for tool in tools:
+        description = tool["description"]
+        assert description.startswith("Use ") and "Do NOT use" in description
+        assert f"Use {pairs[tool['name']]} instead." in description
+        assert "structuredContent" in description
+        schema = tool["inputSchema"]
+        assert schema["additionalProperties"] is False
+        for field in schema["properties"].values():
+            assert isinstance(field["description"], str) and field["description"].strip()
+            assert field["maxLength"] == LIMIT
+
+
+@pytest.mark.parametrize("args", [{"value": {}}, {"value": {"a": [1]}, "label": "case"},
+                                  {"value": "legacy", "label": ""}])
+def test_schema_round_trip(args):
+    params = {"name": "echo_with_schema", "arguments": args}
+    result = dispatch(notes(), request("tools/call", params))["result"]
+    assert result["structuredContent"] == json.loads(result["content"][0]["text"]) == args
+
+
+@pytest.mark.parametrize("args", [{"label": "missing"}, {"value": []}, {"value": {}, "label": 1},
+                                  {"value": "ok", "extra": "x"}])
+def test_schema_rejects_invalid_arguments(args):
+    params = {"name": "echo_with_schema", "arguments": args}
+    assert dispatch(notes(), request("tools/call", params))["error"]["code"] == -32602
+
+
+def test_legacy_echo_and_discovery():
+    app = notes()
+    params = {"name": "echo_with_schema", "arguments": {"value": "old"}}
+    result = app.invoke("tools/call", params)
+    assert result["structuredContent"] == {"text": "old"}
+    assert result["content"][0]["text"] == "old"
+    health = app.invoke("tools/call", {"name": "health_check"})["structuredContent"]
+    caps = app.invoke("tools/call", {"name": "server_capabilities"})["structuredContent"]
+    assert health["uptimeSeconds"] >= 0
+    assert health["protocolVersion"] in caps["protocolVersions"]
+    assert caps["maxRequestBytes"] == LIMIT
 
 
 def test_duplicate():

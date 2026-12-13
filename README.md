@@ -24,10 +24,10 @@ Deploy or inspect the server from its Glama listing, or try it without installin
 
 ## Official MCP Registry & Docker
 
-Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.4). Run the published stdio server with Docker:
+Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.5). Run the published stdio server with Docker:
 
 ```sh
-docker run --rm -i ghcr.io/rxlee123/mcp-server-starter-core:1.0.4
+docker run --rm -i ghcr.io/rxlee123/mcp-server-starter-core:1.0.5
 ```
 
 ## Add a tool in my_server.py
@@ -40,7 +40,9 @@ app.add('tool', Action('upper', 'Uppercase a note', ('text',), lambda text: text
 stdio(app)
 ```
 
-Callbacks accept required string keyword arguments and return text. The built-in `echo`, `notes://welcome` and `summarize` examples use no external data. Keep stdout reserved for newline-delimited JSON-RPC. This is the stateless 2025-06-18 subset, not a full SDK: no streaming, subscriptions, client callbacks or batch requests. The 1 MiB input limit includes the newline.
+Callbacks accept string keyword arguments by default and return text or a dictionary. Use `echo` for a plain string. To check object handling, call `echo_with_schema` with `{"value":{"count":2},"label":"case-1"}` and compare `structuredContent` with the arguments. The label is optional. Legacy unlabeled strings still return `structuredContent.text`. Call `health_check` for liveness and uptime or `server_capabilities` for supported protocol versions, features and the request size limit.
+
+ The built-in `echo`, `notes://welcome` and `summarize` examples use no external data. Keep stdout reserved for newline-delimited JSON-RPC. This is the stateless 2025-06-18 subset, not a full SDK: no streaming, subscriptions, client callbacks or batch requests. The 1 MiB input limit includes the newline.
 
 | Included | Free Core | $19 Pro Kit |
 |---|---|---|
