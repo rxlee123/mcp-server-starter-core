@@ -1,1 +1,1 @@
-{"name":"mcp-server-starter-core","description":"A small zero-dependency Python MCP server starter with stdio and protocol probes","repository":"https://github.com/rxlee123/mcp-server-starter-core","runtime":"python","command":"python3","args":["-m","mcp_starter_core","serve-stdio"]}
+{"$schema": "https://glama.ai/mcp/schemas/server.json", "maintainers": ["rxlee123"]}
