@@ -7,6 +7,7 @@ from typing import Callable
 from . import __version__
 
 VERSION = "2025-06-18"
+SUPPORTED = ("2025-11-25", VERSION, "2025-03-26", "2024-11-05")
 LIMIT = 1048576
 
 
@@ -15,7 +16,7 @@ class Action:
     name: str
     description: str
     fields: tuple[str, ...]
-    run: Callable[..., str]
+    run: Callable[..., str | dict]
     schema: dict | None = None
     annotations: dict | None = None
 
@@ -70,8 +71,8 @@ class Registry:
             ):
                 raise Fault(-32602, "Invalid initialization")
             return dict(
-                protocolVersion=VERSION,
-                capabilities={"tools": {}, "resources": {}, "prompts": {}},
+                protocolVersion=p["protocolVersion"] if p["protocolVersion"] in SUPPORTED else VERSION,
+                capabilities={"tools": {"listChanged": False}, "resources": {}, "prompts": {}},
                 serverInfo=dict(name="starter", version=__version__),
             )
         if m == "ping":
@@ -146,7 +147,12 @@ class Registry:
                 raise Fault(-32602, "Check name and required string arguments")
             if tool:
                 try:
-                    return dict(content=[text(a.run(**args))], isError=False)
+                    payload = a.run(**args)
+                    if isinstance(payload, dict):
+                        return dict(content=[text(json.dumps(payload))],
+                                    structuredContent=payload, isError=False)
+                    return dict(content=[text(payload)], structuredContent={"text": payload},
+                                isError=False)
                 except Exception:
                     return dict(content=[text("Tool failed")], isError=True)
             return dict(messages=[dict(role="user", content=text(a.run(**args)))])
@@ -156,9 +162,9 @@ class Registry:
 def notes():
     app = Registry()
     app.add("tool", Action("echo", "Preview a note", ("text",), lambda text: text))
-    app.add("tool", Action("health_check", "Report server health and protocol version.", (), lambda: json.dumps({"status": "ok", "protocolVersion": VERSION}), schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
+    app.add("tool", Action("health_check", "Report server health and protocol version.", (), lambda: {"status": "ok", "protocolVersion": VERSION}, schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
     app.add("tool", Action("echo_with_schema", "Echo a JSON value with an optional label.", ("value",), lambda value: value, schema={"type": "object", "properties": {"value": {"type": "string", "description": "JSON text or plain text to echo."}, "label": {"type": "string", "description": "Optional label for the echoed value."}}, "required": ["value"], "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
-    app.add("tool", Action("server_capabilities", "List implemented MCP protocol capabilities.", (), lambda: json.dumps({"tools": True, "resources": True, "prompts": True, "transport": "stdio"}), schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
+    app.add("tool", Action("server_capabilities", "List implemented MCP protocol capabilities.", (), lambda: {"tools": True, "resources": True, "prompts": True, "transport": "stdio"}, schema={"type": "object", "properties": {}, "additionalProperties": False}, annotations={"readOnlyHint": True, "destructiveHint": False, "idempotentHint": True, "openWorldHint": False}))
     app.add(
         "resource", Resource("notes://welcome", "Welcome", lambda: "Welcome to Notes")
     )

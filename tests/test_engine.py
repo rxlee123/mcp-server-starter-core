@@ -5,6 +5,17 @@ from mcp_starter_core.engine import notes, dispatch, LIMIT, Action, Resource
 from mcp_starter_core.wire import request, INIT, Pipe
 
 
+def test_structured_tool():
+    app = notes()
+    init = dispatch(app, request("initialize", INIT))["result"]
+    assert init["serverInfo"]["version"] == "1.0.4"
+    assert init["capabilities"]["tools"]["listChanged"] is False
+    result = dispatch(app, request("tools/call", {"name": "health_check"}))["result"]
+    assert result["isError"] is False
+    assert isinstance(result["structuredContent"], dict)
+    assert json.loads(result["content"][0]["text"]) == result["structuredContent"]
+
+
 @pytest.mark.parametrize(
     "raw",
     [
@@ -144,7 +155,7 @@ def test_live_stdio():
     with Pipe([sys.executable, "-m", "mcp_starter_core", "serve-stdio"]) as send:
         assert (
             send(request("initialize", INIT))[1]["result"]["capabilities"]["tools"]
-            == {}
+            == {"listChanged": False}
         )
         send(request("notifications/initialized", i=None), True)
         assert send(request("ping"))[1]["result"] == {}

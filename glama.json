@@ -1,1 +1,10 @@
-{"$schema": "https://glama.ai/mcp/schemas/server.json", "maintainers": ["rxlee123"]}
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": [
+    "rxlee123"
+  ],
+  "name": "mcp-server-starter-core",
+  "description": "A small zero-dependency Python MCP server starter with stdio JSON-RPC probes",
+  "repository": "https://github.com/rxlee123/mcp-server-starter-core",
+  "license": "MIT"
+}
