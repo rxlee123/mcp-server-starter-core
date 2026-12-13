@@ -33,3 +33,14 @@ Callbacks accept required string keyword arguments and return text. The built-in
 | Project generator, Dockerfile, CI, deployment guide | — | Yes |
 
 [Get the MCP Server Production Starter Kit · $19 USD](https://rxlee3.gumroad.com/l/cjxqmp). Both editions are MIT. Pro is a one-time convenience bundle, not a requirement for commercial use. HTTP-only probe checks skip on stdio. The HTTP example needs a hardened deployment boundary. Independent, AI-assisted project; no official affiliation or warranty.
+
+## Related tools
+
+Other MIT cores:
+
+- [agent-eval-core](https://github.com/rxlee123/agent-eval-core)
+- [llm-cost-core](https://github.com/rxlee123/llm-cost-core)
+- [mcp-guard-core](https://github.com/rxlee123/mcp-guard-core)
+- [rag-eval-core](https://github.com/rxlee123/rag-eval-core)
+
+[Compare all five kits](https://rxlee123.github.io/) or [buy the Complete 5-in-1 Suite Bundle for $39](https://rxlee3.gumroad.com/l/qklfjg).
