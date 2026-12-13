@@ -14,6 +14,14 @@ python -m pytest -q
 
 The probe checks initialization, ping and the tool, resource and prompt lists. It prints JSON and exits nonzero on failure. To check your own trusted process, run `mcp-starter-core probe python my_server.py`. For an MCP host use the absolute path to `.venv/bin/mcp-starter-core` with args `["serve-stdio"]`.
 
+## Official MCP Registry & Docker
+
+Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.0). Run the published stdio server with Docker:
+
+```sh
+docker run --rm -i ghcr.io/rxlee123/mcp-server-starter-core:1.0.0
+```
+
 ## Add a tool in my_server.py
 
 ```python
