@@ -64,6 +64,8 @@ Try the same checks in your browser with the free [MCP Breaking-Change & Migrati
 
 ## Related tools
 
+Try the free [MCP Manifest Validator](https://rxlee123.github.io/tools/mcp-manifest-validator.html) in your browser to check a manifest before using it.
+
 Other MIT cores:
 
 - [agent-eval-core](https://github.com/rxlee123/agent-eval-core)
