@@ -11,6 +11,11 @@ license = "MIT"
 readme = "README.md"
 dependencies = []
 
+[project.urls]
+Homepage = "https://rxlee123.github.io/tools/mcp-migration-diff.html"
+Repository = "https://github.com/rxlee123/mcp-server-starter-core"
+Documentation = "https://github.com/rxlee123/mcp-server-starter-core#readme"
+
 [project.scripts]
 mcp-starter-core = "mcp_starter_core.__main__:main"
 
