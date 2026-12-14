@@ -62,6 +62,8 @@ Callbacks accept string keyword arguments by default and return text or a dictio
 
 Try the same checks in your browser with the free [MCP Breaking-Change & Migration Diff](https://rxlee123.github.io/tools/mcp-migration-diff.html) page — no install, no upload, no account. It loads a local fixture you can edit and copies a ready-to-paste CI gate when you are done.
 
+For a failed handshake, inspect the request and response together in the [MCP JSON-RPC Debugger](https://rxlee123.github.io/tools/mcp-jsonrpc-debugger.html) or [lint the JSONL trace offline with Python](https://gist.github.com/rxlee123/b56d9a56025f1196ecb3f33c78b92141).
+
 ## Related tools
 
 Try the free [MCP Manifest Validator](https://rxlee123.github.io/tools/mcp-manifest-validator.html) in your browser to check a manifest before using it.
