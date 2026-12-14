@@ -66,6 +66,8 @@ Try the same checks in your browser with the free [MCP Breaking-Change & Migrati
 
 Try the free [MCP Manifest Validator](https://rxlee123.github.io/tools/mcp-manifest-validator.html) in your browser to check a manifest before using it.
 
+After adding a tool, check its `tools/list` entry for missing parameter descriptions and examples with the [MCP TDQS Scorer](https://rxlee123.github.io/tools/mcp-tdqs-scorer.html) or the [offline Python CLI](https://gist.github.com/rxlee123/2a8983b7045db001c60e654a8358eb1c).
+
 Other MIT cores:
 
 - [agent-eval-core](https://github.com/rxlee123/agent-eval-core)
