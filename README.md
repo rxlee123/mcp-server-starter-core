@@ -30,6 +30,8 @@ Official MCP Registry ID: `io.github.rxlee123/mcp-server-starter-core` (v1.0.5).
 docker run --rm -i ghcr.io/rxlee123/mcp-server-starter-core:1.0.5
 ```
 
+To connect this image to Claude Desktop, download the [MCP client config generator](https://gist.github.com/rxlee123/cfa4d60e3a15b285dba38f2f7d2155d0) and run `python3 mcp_client_config_gen.py --client claude --servers mcp-server-starter`. Merge the generated entry into `mcpServers`. The script also supports Cursor, VS Code, Windsurf and Cline.
+
 ## Add a tool in my_server.py
 
 ```python
