@@ -16,6 +16,8 @@ python -m pytest -q
 
 The probe checks initialization, ping and the tool, resource and prompt lists. It prints JSON and exits nonzero on failure. To check your own trusted process, run `mcp-starter-core probe python my_server.py`. For an MCP host use the absolute path to `.venv/bin/mcp-starter-core` with args `["serve-stdio"]`.
 
+For cold-start and `tools/list` timings, run the standalone [MCP Stdio Health Probe CLI](https://gist.github.com/rxlee123/e3f600e66ce439f06cbd54da51618377) against a trusted local server.
+
 ## Glama listing
 
 [![rxlee123/mcp-server-starter-core MCP server](https://glama.ai/mcp/servers/rxlee123/mcp-server-starter-core/badges/score.svg)](https://glama.ai/mcp/servers/rxlee123/mcp-server-starter-core)
