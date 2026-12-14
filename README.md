@@ -72,6 +72,8 @@ Try the free [MCP Manifest Validator](https://rxlee123.github.io/tools/mcp-manif
 
 After adding a tool, check its `tools/list` entry for missing parameter descriptions and examples with the [MCP TDQS Scorer](https://rxlee123.github.io/tools/mcp-tdqs-scorer.html) or the [offline Python CLI](https://gist.github.com/rxlee123/2a8983b7045db001c60e654a8358eb1c).
 
+Before scaling your server, estimate worker demand with [mcp_concurrency_audit.py](https://gist.github.com/rxlee123/141a40d74fc64af9a9d3bf39735cdded).
+
 Other MIT cores:
 
 - [agent-eval-core](https://github.com/rxlee123/agent-eval-core)
